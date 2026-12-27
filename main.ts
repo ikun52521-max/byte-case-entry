@@ -1,18 +1,15 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const inputName = readdirSync(inputDirectory)[0];
-const bytes = readFileSync(inputDirectory + "/" + inputName);
+const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const name = readdirSync(inputDir)[0];
+const bytes = readFileSync(inputDir + "/" + name);
 
-for (let index = 0; index < bytes.length; index++) {
-  const byte = bytes[index];
-  const isUppercase = byte >= 65 && byte <= 90;
-  const isLowercase = byte >= 97 && byte <= 122;
-  if (isUppercase || isLowercase) {
-    bytes[index] = byte ^ 32;
+for (let i = 0; i < bytes.length; i++) {
+  const byte = bytes[i];
+  if ((byte >= 65 && byte <= 90) || (byte >= 97 && byte <= 122)) {
+    bytes[i] = byte ^ 32;
   }
 }
 
-const outputName = inputName.replace(/\.in$/, ".out");
-writeFileSync(outputDirectory + "/" + outputName, bytes);
+writeFileSync(outputDir + "/" + name.replace(/\.in$/, ".out"), bytes);
